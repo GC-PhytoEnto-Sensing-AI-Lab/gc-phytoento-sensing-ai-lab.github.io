@@ -1,37 +1,51 @@
-# gc-phytoento-sensing-ai-lab.github.io
+# GC PhytoEnto Sensing & AI Lab
 
-Static lab website hosted on GitHub Pages.
+Website for the GC PhytoEnto Sensing & AI Lab, Department of Entomology & Plant
+Pathology, University of Tennessee, Knoxville. The lab uses sensing and artificial
+intelligence to study agroecosystems, including plants and beneficial and harmful
+organisms such as insect pests and pathogens.
 
-## Security policies
+The site is a static website hosted on GitHub Pages.
 
-Every HTML page declares a Content Security Policy before resource loading and
-`strict-origin-when-cross-origin` referrer behavior. The CSP allows local scripts,
-styles and images, plus Google Fonts stylesheets and font files. It blocks inline
-scripts, inline styles, plugins, frames, network requests from scripts, forms and
-base URL overrides. Review the policy when adding resources or features.
+## Pages
 
-GitHub Pages does not support custom HTTP response headers. Meta policies improve
-browser protection but do not resolve scanner findings that require headers.
-In particular, `frame-ancestors` and `X-Content-Type-Options` cannot be supplied
-through HTML meta tags. A `_headers` file would not configure GitHub Pages.
+| File | Content |
+| --- | --- |
+| `index.html` | Home |
+| `research.html` | Research areas |
+| `people.html` | Lab members |
+| `publications.html` | Publications |
+| `news.html` | Lab news |
+| `funding.html` | Funding |
+| `join.html` | Open positions and how to join |
+| `collaboration.html` | Collaboration |
+| `contact.html` | Contact information |
 
-If the site moves to hosting with header control, or uses a configurable proxy
-on a custom domain, configure these response headers:
+Shared files:
 
-```text
-Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
-Referrer-Policy: strict-origin-when-cross-origin
-X-Content-Type-Options: nosniff
-X-Frame-Options: DENY
+- `styles.css` — styles for all pages
+- `script.js` — mobile navigation menu, active page link and footer year
+- `favicon.svg` — site icon
+
+## Local preview
+
+No build step is needed. Serve the folder with any static server, for example:
+
+```sh
+python3 -m http.server 8000
 ```
 
-Retain HTTPS and the host's existing HSTS protection. HSTS preload and cross-origin
-isolation are not required for this static site. All JavaScript is local; SRI is
-not needed just to improve a scanner score.
+Then open <http://localhost:8000>.
 
-After deployment, verify response headers and browser console output on each page,
-including font loading and mobile navigation, then repeat the security scan.
+## Editing
 
-References: [MDN CSP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy),
-[MDN frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors),
-[GitHub Pages header limitation](https://github.com/orgs/community/discussions/32112).
+- Each page is a standalone HTML file. The header navigation and footer are
+  repeated in every page, so update all pages when changing them.
+- Keep JavaScript and CSS in `script.js` and `styles.css`; avoid inline scripts
+  and styles.
+- When adding a new page, copy the `<head>` of an existing page and add a link to
+  it in the navigation of every page.
+
+## Deployment
+
+Pushing to the `main` branch publishes the site through GitHub Pages.
